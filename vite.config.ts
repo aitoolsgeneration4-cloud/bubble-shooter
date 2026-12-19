@@ -3,27 +3,15 @@ import react from '@vitejs/plugin-react';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
 
-function walkDir(dir: string, baseDir: string, out: string[] = []): string[] {
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walkDir(full, baseDir, out);
-    } else {
-      const rel = path.relative(baseDir, full).replace(/\\/g, '/');
-      out.push(rel);
-    }
-  }
-  return out;
-}
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-export default defineConfig(() => {
-  return {
-    // Relative base path guarantees zero white-screen asset 404s on GitHub Pages subfolders
-    base: './',
-    plugins: [
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react()],
+  base: '/bubble-shooter/',
+})
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so relative URLs resolve in production builds
