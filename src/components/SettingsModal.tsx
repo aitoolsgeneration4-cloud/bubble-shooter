@@ -11,7 +11,6 @@ import {
   Settings,
   Smartphone,
   Volume2,
-  WifiOff,
   X,
   Zap,
 } from 'lucide-react';
@@ -23,6 +22,7 @@ import type {
   StageId,
 } from '../game/types';
 import { BubbleBadge } from './BubbleBadge';
+import { OfflineDownloadButton } from './OfflineDownloadButton';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface Props {
@@ -233,23 +233,8 @@ export const SettingsModal: React.FC<Props> = ({
                 );
               })}
 
-              {/* Offline Ready Info + App Icon preview */}
-              <div className="flex items-center gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-500/10 p-3.5">
-                <img
-                  src="/pwa-192x192.png"
-                  alt="Bubble Shooter icon"
-                  className="h-11 w-11 rounded-xl border border-white/20 shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-200">
-                    <WifiOff className="h-3.5 w-3.5" />
-                    Offline Ready Game
-                  </div>
-                  <p className="mt-0.5 text-[11px] leading-snug text-emerald-100/80">
-                    All 120 levels, stages, sounds, and progress work on mobile with zero internet after first load.
-                  </p>
-                </div>
-              </div>
+              {/* Interactive Offline Download System with progress & verification */}
+              <OfflineDownloadButton />
 
               <div className="pt-1">
                 <PWAInstallButton alwaysShowGuideFallback />

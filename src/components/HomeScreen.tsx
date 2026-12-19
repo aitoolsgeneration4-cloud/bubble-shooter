@@ -17,6 +17,7 @@ import { getStageById, TOTAL_LEVELS } from '../game/constants';
 import { getTotalStars } from '../game/storage';
 import type { SaveData } from '../game/types';
 import { BubbleBadge } from './BubbleBadge';
+import { OfflineDownloadButton } from './OfflineDownloadButton';
 import { PWAInstallButton } from './PWAInstallButton';
 
 interface Props {
@@ -198,8 +199,13 @@ export const HomeScreen: React.FC<Props> = ({
           </button>
         </div>
 
+        {/* Offline Download Game button & live Offline Ready progress */}
+        <div className="mt-4 flex w-full justify-center">
+          <OfflineDownloadButton compact />
+        </div>
+
         {/* High score mobile summary */}
-        <p className="mt-5 text-center text-xs font-medium text-indigo-200/75 sm:hidden tabular-nums">
+        <p className="mt-4 text-center text-xs font-medium text-indigo-200/75 sm:hidden tabular-nums">
           High Score: {save.highScore.toLocaleString()} · Bubbles Popped: {save.totalPops.toLocaleString()}
         </p>
       </main>
