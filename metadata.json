@@ -1,0 +1,6 @@
+{
+  "name": "Bubble Shooter – Ultimate Pop Adventure",
+  "description": "A colorful, offline-ready 3D glossy Bubble Shooter puzzle game with 120+ levels, power-ups, daily rewards, and responsive touch and mouse controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2875" />
+      <stop offset="52%" stop-color="#2a1d78" />
+      <stop offset="100%" stop-color="#110c3a" />
+    </linearGradient>
+    <radialGradient id="bRed" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffc2d6" />
+      <stop offset="35%" stop-color="#ff3468" />
+      <stop offset="85%" stop-color="#a80f3c" />
+      <stop offset="100%" stop-color="#5e0522" />
+    </radialGradient>
+    <radialGradient id="bBlue" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#b5e9ff" />
+      <stop offset="35%" stop-color="#239aff" />
+      <stop offset="85%" stop-color="#0b4ab0" />
+      <stop offset="100%" stop-color="#062261" />
+    </radialGradient>
+    <radialGradient id="bGold" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fff8c4" />
+      <stop offset="38%" stop-color="#ffc619" />
+      <stop offset="85%" stop-color="#c46b00" />
+      <stop offset="100%" stop-color="#6e3600" />
+    </radialGradient>
+    <radialGradient id="bGreen" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#c4ffdf" />
+      <stop offset="38%" stop-color="#19d678" />
+      <stop offset="85%" stop-color="#087a46" />
+      <stop offset="100%" stop-color="#043f24" />
+    </radialGradient>
+    <radialGradient id="bPurple" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f3c4ff" />
+      <stop offset="38%" stop-color="#b147ff" />
+      <stop offset="85%" stop-color="#5b15a3" />
+      <stop offset="100%" stop-color="#2d065a" />
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8c5406" />
+      <stop offset="35%" stop-color="#ffe79e" />
+      <stop offset="65%" stop-color="#e59e1e" />
+      <stop offset="100%" stop-color="#6b3e02" />
+    </linearGradient>
+    <radialGradient id="hub" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="48%" stop-color="#1e3268" />
+      <stop offset="100%" stop-color="#090d24" />
+    </radialGradient>
+    <radialGradient id="glowShot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4ad" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#ffc619" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <rect x="14" y="14" width="484" height="484" rx="96" fill="none" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="6" />
+
+  <!-- Top bubble cluster -->
+  <circle cx="116" cy="112" r="50" fill="url(#bBlue)" />
+  <ellipse cx="98" cy="91" rx="15" ry="8" transform="rotate(-32 98 91)" fill="#fff" opacity="0.82" />
+
+  <circle cx="208" cy="108" r="50" fill="url(#bGreen)" />
+  <ellipse cx="190" cy="87" rx="15" ry="8" transform="rotate(-32 190 87)" fill="#fff" opacity="0.82" />
+
+  <circle cx="304" cy="108" r="50" fill="url(#bRed)" />
+  <ellipse cx="286" cy="87" rx="15" ry="8" transform="rotate(-32 286 87)" fill="#fff" opacity="0.82" />
+
+  <circle cx="396" cy="112" r="50" fill="url(#bPurple)" />
+  <ellipse cx="378" cy="91" rx="15" ry="8" transform="rotate(-32 378 91)" fill="#fff" opacity="0.82" />
+
+  <circle cx="162" cy="186" r="50" fill="url(#bRed)" />
+  <ellipse cx="144" cy="165" rx="15" ry="8" transform="rotate(-32 144 165)" fill="#fff" opacity="0.82" />
+
+  <circle cx="256" cy="184" r="52" fill="url(#bGold)" />
+  <ellipse cx="238" cy="162" rx="16" ry="8.5" transform="rotate(-32 238 162)" fill="#fff" opacity="0.85" />
+
+  <circle cx="350" cy="186" r="50" fill="url(#bBlue)" />
+  <ellipse cx="332" cy="165" rx="15" ry="8" transform="rotate(-32 332 165)" fill="#fff" opacity="0.82" />
+
+  <!-- Dotted aim line from cannon up to target -->
+  <circle cx="256" cy="316" r="9" fill="#ffe79e" opacity="0.95" />
+  <circle cx="256" cy="284" r="8" fill="#ffe79e" opacity="0.88" />
+  <circle cx="256" cy="254" r="7" fill="#ffe79e" opacity="0.8" />
+
+  <!-- Glow around launching shot -->
+  <circle cx="256" cy="404" r="88" fill="url(#glowShot)" />
+
+  <!-- Cannon barrel pointing upward -->
+  <g transform="translate(256, 412)">
+    <rect x="-32" y="-82" width="64" height="74" rx="18" fill="url(#brass)" stroke="#fff3c4" stroke-opacity="0.45" stroke-width="3" />
+    <rect x="-40" y="-92" width="80" height="22" rx="10" fill="url(#brass)" stroke="#6b3e02" stroke-width="3" />
+    <rect x="-8" y="-60" width="16" height="32" rx="8" fill="#38bdf8" />
+  </g>
+
+  <!-- Cannon circular hub -->
+  <circle cx="256" cy="412" r="58" fill="url(#hub)" stroke="#f5b832" stroke-width="8" />
+  <!-- Active bubble inside cannon -->
+  <circle cx="256" cy="412" r="42" fill="url(#bGold)" />
+  <ellipse cx="240" cy="395" rx="14" ry="7" transform="rotate(-32 240 395)" fill="#fff" opacity="0.88" />
+
+  <!-- Side sparkle accents -->
+  <path d="M98 256 L104 270 L118 276 L104 282 L98 296 L92 282 L78 276 L92 270 Z" fill="#fef08a" opacity="0.9" />
+  <path d="M412 242 L417 254 L429 259 L417 264 L412 276 L407 264 L395 259 L407 254 Z" fill="#7dd3fc" opacity="0.9" />
+</svg>
