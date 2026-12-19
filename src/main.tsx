@@ -1,9 +1,71 @@
-import { StrictMode } from 'react';
+import { Component, StrictMode, type ErrorInfo, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-// Register subfolder-safe offline Service Worker (works on root and GitHub Pages /repo/)
+interface ErrorBoundaryState {
+  hasError: boolean;
+  message: string;
+}
+
+class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+  public state: ErrorBoundaryState = { hasError: false, message: '' };
+
+  public static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { hasError: true, message: error?.message || 'Unexpected error' };
+  }
+
+  public componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error('Bubble Shooter runtime error:', error, info);
+  }
+
+  public render(): ReactNode {
+    if (this.state.hasError) {
+      return (
+        <div
+          style={{
+            minHeight: '100vh',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+            background: '#0b1336',
+            color: '#f8fafc',
+            fontFamily: 'system-ui, sans-serif',
+            textAlign: 'center',
+          }}
+        >
+          <div style={{ maxWidth: 360 }}>
+            <h1 style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>
+              Something went wrong
+            </h1>
+            <p style={{ fontSize: 13, color: '#cbd5e1', marginBottom: 18 }}>
+              {this.state.message}
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              style={{
+                padding: '10px 20px',
+                borderRadius: 12,
+                border: 'none',
+                background: '#10b981',
+                color: '#052e16',
+                fontWeight: 800,
+                cursor: 'pointer',
+              }}
+            >
+              Reload Game
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Register subfolder-safe offline Service Worker (works on root and GitHub Pages /bubble-shooter/)
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker
@@ -30,6 +92,8 @@ if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>
 );

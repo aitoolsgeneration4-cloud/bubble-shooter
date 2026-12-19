@@ -37,10 +37,21 @@ function getTodayKey(): string {
   return `${y}-${m}-${d}`;
 }
 
+function cloneDefaultSave(): SaveData {
+  return {
+    ...DEFAULT_SAVE,
+    levelStars: {},
+    levelBestScores: {},
+    boosters: { ...DEFAULT_SAVE.boosters },
+    unlockedSkins: [...DEFAULT_SAVE.unlockedSkins],
+    settings: { ...DEFAULT_SAVE.settings },
+  };
+}
+
 export function loadSaveData(): SaveData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return structuredClone(DEFAULT_SAVE);
+    if (!raw) return cloneDefaultSave();
     const parsed = JSON.parse(raw) as Partial<SaveData>;
     return {
       unlockedLevel: Math.min(
@@ -81,7 +92,7 @@ export function loadSaveData(): SaveData {
       totalPops: Math.max(0, Number(parsed.totalPops) || 0),
     };
   } catch {
-    return structuredClone(DEFAULT_SAVE);
+    return cloneDefaultSave();
   }
 }
 
@@ -94,7 +105,7 @@ export function persistSaveData(data: SaveData): void {
 }
 
 export function resetSaveData(): SaveData {
-  const fresh = structuredClone(DEFAULT_SAVE);
+  const fresh = cloneDefaultSave();
   persistSaveData(fresh);
   return fresh;
 }
