@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/bubble-shooter/",
   "name": "Bubble Shooter – Ultimate Pop Adventure",
   "short_name": "BubblePop",
   "description": "Colorful 3D glossy Bubble Shooter puzzle game with 120+ levels, 6 themed stages, power-ups, daily rewards, and full offline play.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/bubble-shooter/",
+  "scope": "/bubble-shooter/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b1336",
@@ -12,25 +12,25 @@
   "categories": ["games", "puzzle", "entertainment"],
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/bubble-shooter/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/bubble-shooter/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon-maskable-512.png",
+      "src": "/bubble-shooter/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./icon.svg",
+      "src": "/bubble-shooter/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

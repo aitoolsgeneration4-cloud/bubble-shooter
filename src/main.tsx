@@ -65,12 +65,17 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
   }
 }
 
-// Register subfolder-safe offline Service Worker (works on root and GitHub Pages /bubble-shooter/)
+// Register service worker respecting Vite BASE_URL (/bubble-shooter/ on GitHub Pages)
 if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
+    const base = import.meta.env.BASE_URL || '/bubble-shooter/';
+    const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+    const swUrl = `${normalizedBase}service-worker.js`;
+
     navigator.serviceWorker
-      .register('./service-worker.js', { scope: './' })
+      .register(swUrl, { scope: normalizedBase })
       .then((reg) => {
+        reg.update().catch(() => {});
         if (reg.waiting) {
           reg.waiting.postMessage({ type: 'SKIP_WAITING' });
         }

@@ -46,7 +46,7 @@ export const PWAInstallButton: React.FC<Props> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <img
-                  src="./icon-192.png"
+                  src={`${import.meta.env.BASE_URL}icon-192.png`}
                   alt="Bubble Shooter App Icon"
                   className="h-14 w-14 rounded-2xl border border-white/25 shadow-lg shrink-0"
                 />

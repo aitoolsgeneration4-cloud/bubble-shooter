@@ -25,18 +25,21 @@ const DB_VERSION = 1;
 const STORE_META = 'meta';
 const META_KEY = 'offline_download_state';
 
+const RAW_BASE = import.meta.env.BASE_URL || '/bubble-shooter/';
+const BASE_URL = RAW_BASE.endsWith('/') ? RAW_BASE : `${RAW_BASE}/`;
+
 const FALLBACK_ASSETS = [
-  './',
-  './index.html',
-  './offline.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './favicon.png',
-  './favicon.ico',
-  './icon.svg',
+  BASE_URL,
+  `${BASE_URL}index.html`,
+  `${BASE_URL}offline.html`,
+  `${BASE_URL}manifest.json`,
+  `${BASE_URL}icon-192.png`,
+  `${BASE_URL}icon-512.png`,
+  `${BASE_URL}icon-maskable-512.png`,
+  `${BASE_URL}apple-touch-icon.png`,
+  `${BASE_URL}favicon.png`,
+  `${BASE_URL}favicon.ico`,
+  `${BASE_URL}icon.svg`,
 ];
 
 function openDB(): Promise<IDBDatabase | null> {
@@ -92,17 +95,20 @@ async function writeMeta(data: Partial<OfflineState>): Promise<void> {
   });
 }
 
-function resolveScopeUrl(rel: string): string {
+function resolveScopeUrl(assetPath: string): string {
   try {
-    return new URL(rel, window.location.href).href;
+    if (assetPath.startsWith('/')) {
+      return new URL(assetPath, window.location.origin).href;
+    }
+    return new URL(assetPath, window.location.href).href;
   } catch {
-    return rel;
+    return assetPath;
   }
 }
 
 async function loadAssetManifest(): Promise<AssetManifest> {
   try {
-    const res = await fetch('./asset-manifest.json', { cache: 'no-store' });
+    const res = await fetch(`${BASE_URL}asset-manifest.json`, { cache: 'no-store' });
     if (res.ok) {
       const json = (await res.json()) as AssetManifest;
       if (Array.isArray(json.assets) && json.assets.length > 0) {

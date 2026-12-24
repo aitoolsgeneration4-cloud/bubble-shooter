@@ -1,34 +1,41 @@
 /* eslint-disable no-restricted-globals */
 // Bubble Shooter – Ultimate Pop Adventure
-// GitHub Pages & Subfolder-Safe Offline Service Worker
+// GitHub Pages (/bubble-shooter/) Offline Service Worker
 
+const BASE_PATH = '/bubble-shooter/';
 const CACHE_VERSION = '__CACHE_VERSION__';
 const CACHE_NAME = 'bubble-shooter-cache-' + CACHE_VERSION;
 
-// Replaced automatically at build time by vite.config.ts with every built asset path
-const PRECACHE_ASSETS = /* __PRECACHE_ASSETS__ */ [
-  './',
-  './index.html',
-  './offline.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './favicon.png',
-  './favicon.ico',
-  './icon.svg',
+// Injected at build time by vite.config.ts offlineAssetManifest()
+const PRECACHE_MANIFEST = /* __PRECACHE_MANIFEST__ */ [
+  '/bubble-shooter/',
+  '/bubble-shooter/index.html',
+  '/bubble-shooter/offline.html',
+  '/bubble-shooter/manifest.json',
+  '/bubble-shooter/icon-192.png',
+  '/bubble-shooter/icon-512.png',
+  '/bubble-shooter/icon-maskable-512.png',
+  '/bubble-shooter/apple-touch-icon.png',
+  '/bubble-shooter/favicon.png',
+  '/bubble-shooter/favicon.ico',
+  '/bubble-shooter/icon.svg',
 ];
 
-function toAbsoluteUrl(relativePath) {
-  return new URL(relativePath, self.registration.scope).href;
+function resolveAssetUrl(assetPath) {
+  if (assetPath.startsWith('http://') || assetPath.startsWith('https://')) {
+    return assetPath;
+  }
+  if (assetPath.startsWith('/')) {
+    return new URL(assetPath, self.location.origin).href;
+  }
+  return new URL(assetPath, self.registration.scope).href;
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const uniqueUrls = Array.from(new Set(PRECACHE_ASSETS.map(toAbsoluteUrl)));
+      const uniqueUrls = Array.from(new Set(PRECACHE_MANIFEST.map(resolveAssetUrl)));
       await Promise.allSettled(
         uniqueUrls.map(async (url) => {
           try {
@@ -37,7 +44,7 @@ self.addEventListener('install', (event) => {
               await cache.put(url, response);
             }
           } catch {
-            // Skip unreachable entries gracefully so install still completes
+            // Skip unreachable entries gracefully so install completes
           }
         })
       );
@@ -78,10 +85,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Only handle same-origin requests within our app origin
+  // Only handle same-origin requests within our scope
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Navigation requests (HTML page load / refresh / standalone app launch)
+  const indexUrl = resolveAssetUrl(BASE_PATH + 'index.html');
+  const rootUrl = resolveAssetUrl(BASE_PATH);
+  const offlineUrl = resolveAssetUrl(BASE_PATH + 'offline.html');
+
+  // Navigation requests: network-first for fresh HTML updates, fallback to cached app or offline page
   if (request.mode === 'navigate') {
     event.respondWith(
       (async () => {
@@ -89,7 +100,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const networkResponse = await fetch(request);
           if (networkResponse && networkResponse.ok) {
-            cache.put(toAbsoluteUrl('./index.html'), networkResponse.clone()).catch(() => {});
+            cache.put(indexUrl, networkResponse.clone()).catch(() => {});
             return networkResponse;
           }
         } catch {
@@ -97,11 +108,11 @@ self.addEventListener('fetch', (event) => {
         }
         const cachedIndex =
           (await cache.match(request, { ignoreSearch: true })) ||
-          (await cache.match(toAbsoluteUrl('./index.html'))) ||
-          (await cache.match(toAbsoluteUrl('./')));
+          (await cache.match(indexUrl)) ||
+          (await cache.match(rootUrl));
         if (cachedIndex) return cachedIndex;
 
-        const offlinePage = await cache.match(toAbsoluteUrl('./offline.html'));
+        const offlinePage = await cache.match(offlineUrl);
         if (offlinePage) return offlinePage;
 
         return new Response('Offline – please reconnect once to finish caching the game.', {
@@ -113,14 +124,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets (JS, CSS, images, icons, JSON manifest, audio, fonts)
+  // Static assets: cache-first from active versioned cache, update on miss
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request, { ignoreSearch: true });
-      if (cached) {
-        return cached;
-      }
+      if (cached) return cached;
+
       try {
         const networkResponse = await fetch(request);
         if (networkResponse && networkResponse.ok && networkResponse.status === 200) {
@@ -128,10 +138,9 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResponse;
       } catch {
-        // Return offline page for HTML fetches or 503 for missing uncached asset
         const accept = request.headers.get('accept') || '';
         if (accept.includes('text/html')) {
-          const fallback = await cache.match(toAbsoluteUrl('./offline.html'));
+          const fallback = await cache.match(offlineUrl);
           if (fallback) return fallback;
         }
         return new Response('Asset unavailable offline', {

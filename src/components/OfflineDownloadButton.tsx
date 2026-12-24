@@ -121,7 +121,7 @@ export const OfflineDownloadButton: React.FC<Props> = ({ compact = false }) => {
     >
       <div className="flex items-center gap-3">
         <img
-          src="./icon-192.png"
+          src={`${import.meta.env.BASE_URL}icon-192.png`}
           alt="Bubble Shooter icon"
           className="h-11 w-11 rounded-xl border border-white/20 shrink-0"
         />
